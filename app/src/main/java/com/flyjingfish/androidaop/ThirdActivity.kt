@@ -9,6 +9,7 @@ import com.flyjingfish.android_aop_core.annotations.OnLifecycle
 import com.flyjingfish.android_aop_core.annotations.Permission
 import com.flyjingfish.android_aop_core.annotations.SingleClick
 import com.flyjingfish.androidaop.databinding.ActivityThirdBinding
+import com.flyjingfish.androidaop.test.TestReturn
 import com.flyjingfish.test_lib.BaseActivity
 import com.flyjingfish.test_lib.TestSuspend
 import com.flyjingfish.test_lib.annotation.MyAnno3
@@ -391,6 +392,13 @@ class ThirdActivity : BaseActivity()  {
     suspend fun getSome(num:IntArray) :Some{
         return withContext(Dispatchers.IO) {
             Some.Lala
+        }
+    }
+
+    @MyAnno3
+    suspend fun getTestReturn() : TestReturn {
+        return withContext(Dispatchers.IO) {
+            TestReturn()
         }
     }
 

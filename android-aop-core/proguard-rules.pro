@@ -1,14 +1,18 @@
--keep class * implements kotlin.coroutines.Continuation{
-   kotlin.coroutines.Continuation getCompletion();
-   <fields>;
+-keepclassmembers class * implements kotlin.coroutines.Continuation{
+    public kotlin.coroutines.Continuation getCompletion();
+    public *** uCont;
 }
 -keep class * implements com.flyjingfish.android_aop_annotation.utils.InvokeMethods{
    <methods>;
 }
--keepclasseswithmembers class * {
+-keepclasseswithmembers,allowobfuscation class * {
     @com.flyjingfish.android_aop_annotation.aop_anno.AopKeep <fields>;
 }
--keepclasseswithmembers class * {
+-keepclasseswithmembers,allowobfuscation class * {
+    @com.flyjingfish.android_aop_annotation.aop_anno.AopKeep <methods>;
+}
+-keepclassmembers class * {
+    @com.flyjingfish.android_aop_annotation.aop_anno.AopKeep <fields>;
     @com.flyjingfish.android_aop_annotation.aop_anno.AopKeep <methods>;
 }
 -dontwarn **$Inner*_*
